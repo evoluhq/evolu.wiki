@@ -14,30 +14,3 @@ What if we decide some column is not required anymore? Then we just stop using i
 
 The last case is replacing a column with a new one or more. Then our application has to handle all existing variations by merging them into a union type, and that's OK. The older version of the app is unaffected and can be updated for new data.
 
-Imagine this initial code to ensure only loaded rows:
-
-```tsx
-<ul>
-  {rows.map(
-    ({ id, title, address }) =>
-      title != null &&
-      address != null && (
-        <TodoItem key={id} title={title} address={address} />
-      )
-  )}
-</ul>
-```
-
-Later, we will add `addressId` column.
-
-```tsx
-<ul>
-  {rows.map(
-    ({ id, title, address, addressId }) =>
-      title != null &&
-      (address != null || addressId != null) && (
-        <TodoItem key={id} title={title} ... />
-      )
-  )}
-</ul>
-```
