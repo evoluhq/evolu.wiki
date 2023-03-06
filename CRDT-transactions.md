@@ -1,1 +1,0 @@
-TODO: Prior work, new ideas, etc.
